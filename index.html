@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projektname</title>
+  
+<style>
+.hotkey {
+  font-size: 0.7em;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.solo-muted {
+  opacity: 0.35;
+  filter: grayscale(0.8);
+  transition: opacity 0.2s ease;
+}
+
+.solo-button {
+  background: #aeb2b8;
+  color: #222;
+}
+
+.solo-button:hover {
+  background: #969ba2;
+}
+
+.solo-button.solo-active {
+  background: #27364b;
+  color: white;
+}
+
+.solo-button.solo-active:hover {
+  background: #405775;
+}
+
+.solo-hidden {
+  display: none !important;
+}
+
+.cue-button-row {
+  display: none !important;
+}
+
+.format-menu {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: #27364b;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #0004;
+}
+
+.format-menu[hidden] {
+  display: none;
+}
+
+.format-menu button {
+  padding: 5px 8px;
+}
+
+.dialogue-red {
+  color: #c62828;
+}
+
+@media print {
+  .format-menu {
+    display: none !important;
+  }
+}
+
+
+.cover {
+  position: relative;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d7dce3;
+  background: white;
+}
+
+.cover > .block-tools {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.cover-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cover-title,
+.cover-subtitle {
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.cover-title {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.cover-subtitle {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.document-heading {
+  margin: 0 0 16px;
+}
+
+#script-title,
+#script-author {
+  display: block;
+  width: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  text-align: center;
+}
+
+
+#script-title {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+#script-author {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#script-title::placeholder,
+#script-author::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+
+  .role-step {
+    padding: 3px 8px;
+    font-size: .9rem;
+    line-height: 1.2;
+  }
+.take-head .role-step {
+    background: #aeb2b8;
+    color: #222;
+  }
+
+  .take-head .role-step:hover {
+    background: #969ba2;
+  }
+
+   button.subtle[data-move] {
+    background: #aeb2b8;
+    color: #222;
+  }
+
+  button.subtle[data-move]:hover,
+  button.subtle[data-move]:active {
+    background: #969ba2;
+    color: #222;
+  }
+
+  button.subtle[data-move]:focus {
+    background: #aeb2b8;
+    color: #222;
+  }
+
+button.subtle[data-role-move] {
+  background: #aeb2b8;
+  color: #222;
+}
+
+button.subtle[data-role-move]:hover,
+button.subtle[data-role-move]:active {
+  background: #969ba2;
+}
+
+
+button[data-delete] {
+  background: #aeb2b8;
+  color: #222;
+  padding: 4px 8px;
+  font-size: .9rem;
+}
+
+button[data-delete]:hover {
+  background: #969ba2;
+}
+    :root {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #222;
+      background: #f3f5f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1 { margin: 0 0 16px; font-size: 1.7rem; }
+
+    .toolbar, .roles-panel, .script {
+      background: white;
+      border: 1px solid #d7dce3;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px #16243a0b;
+    }
+
+    .toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.toolbar-elements,
+.toolbar-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-file-actions {
+  padding-top: 10px;
+  border-top: 1px solid #d7dce3;
+}
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 11px;
+      background: #27364b;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    button:hover { background: #405775; }
+    button.subtle { background: #687588; }
+    button.danger { background: #b42318; }
+    button.small { padding: 4px 8px; font-size: .85rem; }
+
+    .toolbar .hint { color: #647084; font-size: .9rem; margin-left: auto; }
+
+    h2 { font-size: 1.15rem; margin: 0 0 12px; }
+
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #e1e5eb; padding: 8px; text-align: left; }
+    th { color: #526075; font-size: .9rem; }
+
+    input, select {
+      font: inherit;
+      border: 1px solid #c8ced8;
+      border-radius: 5px;
+      padding: 6px 8px;
+      background: white;
+      max-width: 100%;
+    }
+
+    .role-name, .role-pronunciation { width: 100%; }
+
+.role-name {
+  font-weight: 700;
+}
+
+#roles td:first-child {
+  width: 40px;
+  padding-right: 2px;
+}
+
+#roles td:nth-child(2) {
+  padding-left: 2px;
+}
+
+#roles td.role-appearances,
+#roles td.role-take-count {
+  font-size: 11px;
+}
+
+
+input[type="color"] { width: 26px; height: 26px; padding: 2px; }
+.role-swatch { display: inline-block; width: 18px; height: 18px; vertical-align: middle; border: 1px solid #777; }
+
+    .script { min-height: 200px; }
+    .block {
+      position: relative;
+      margin: 14px 0;
+      break-inside: avoid;
+    }
+
+    .block-tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      min-width: 2em;
+    }
+
+    [contenteditable="true"]:focus {
+      box-shadow: 0 0 0 2px #7aa7e8;
+      border-radius: 3px;
+    }
+
+    .placeholder:empty::before {
+      content: attr(data-placeholder);
+      color: #a3aab5;
+      pointer-events: none;
+    }
+
+    .chapter {
+      border: 2px solid #48515d;
+      background: white;
+    }
+
+.chapter-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: #c62828;
+  color: white;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 46px;
+}
+
+
+
+    .chapter-lines { padding: 8px 12px;   font-size: 12px;
+}
+    .chapter-line { display: flex; gap: 18px; padding: 4px 0; }
+    .chapter-line strong { min-width: 130px; }
+
+    .situation {
+      background: #b4232c;
+      color: white;
+      padding: 12px;
+      font-style: italic;
+      min-height: 48px;
+    }
+
+   .sound {
+  background: #1769aa;
+  color: white;
+  padding: 10px 12px;
+  font-style: italic;
+  font-weight: 700;
+  min-height: 42px;
+}
+
+    .direction {
+      color: #c62828;
+      font-weight: 700;
+      padding: 3px 0;
+      min-height: 28px;
+    }
+
+ .sound,
+.direction,
+.situation,
+.play-direction,
+#roles input {
+  font-size: 12px;
+}
+
+@media screen {
+  .chapter-title,
+  .chapter-lines {
+    font-size: 16px;
+  }
+}
+
+
+/* Größer im Editor */
+.sound {
+  font-size: 16px;
+}
+
+/* Größer im Editor */
+.play-direction {
+  font-size: 16px;
+}
+
+/* Größer im Editor */
+.play-direction,
+.direction {
+  font-size: 16px;
+}
+
+
+
+    .take {
+      border: 2px solid #9299a3;
+      background: white;
+    }
+
+    .take {
+      border: 2px solid #9299a3;
+      background: white;
+    }
+
+ .take-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 10px;
+  background: #d0d2d5; /* etwas dunkleres Grau */
+    }
+
+    .take-number { font-weight: 700; white-space: nowrap; }
+.take-character {
+  min-width: 150px;
+  width: auto;
+  flex: 0 1 220px;
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.take-spaced-name {
+  display: none;
+}
+
+.take-head .take-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  flex: 0 0 22px;
+  border: 1px solid #000;
+}
+
+
+.play-direction {
+  padding: 8px 10px 4px;
+  font-family: "Book Antiqua", "Palatino Linotype", Palatino, serif;
+  font-style: italic;
+  background: #f0f0f0; /* hellgrau */
+  min-height: 32px;
+    }
+
+.dialogue {
+  min-height: 54px;
+  padding: 9px 10px;
+  background: white;
+  font-size: 16px;
+  white-space: pre-wrap;
+    }
+
+    .inserted-cue { color: #16833b; font-weight: 600; }
+    .cue-button-row { padding: 0 10px 9px; }
+
+    .status { color: #647084; font-size: .85rem; }
+    .file-input { display: none; }
+
+ @media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  :root, body { background: white !important; }
+  body { max-width: none; padding: 0; }
+
+  .toolbar, .block-tools, .roles-panel button, .cue-button-row,
+  .role-step, .status, .file-input {
+    display: none !important;
+  }
+
+.dialogue {
+  font-size: 11px; /* Druck/PDF */
+}
+
+.dialogue,
+.play-direction,
+.sound,
+.direction {
+  font-size: 12px;
+}
+
+@media print {
+  .chapter-line {
+    gap: 10px;
+  }
+
+  .chapter-line strong {
+    min-width: 100px;
+  }
+}
+
+
+
+
+  .roles-panel, .script {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .script {
+    padding: 0;
+  }
+
+  .cover {
+  box-sizing: border-box;
+  width: 100%;
+  height: 263mm;
+  min-height: 263mm;
+  margin: 0;
+  break-after: page;
+}
+
+
+  .roles-panel, .script, .block, .take, .chapter {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  input, select {
+    border: 0;
+    padding: 0;
+    appearance: none;
+  }
+
+.take-head .take-character {
+  background: #d0d2d5 !important;
+  color: #222;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.role-swatch, .take-swatch {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+    }
+
+    /* Mehr Abstand unter Sound/Musik und Regie-Hinweis */
+    #script > .block.sound-block,
+    #script > .block.direction-block {
+      margin-bottom: 20px !important;
+    }
+  </style>
+</head>
+<body>
+ <header class="document-heading">
+  <input id="script-title" type="text" placeholder="PROJEKTNAME" aria-label="Projektname">
+  <input id="script-author" type="text" placeholder="AUTOR" aria-label="Autor">
+</header>
+
+
+ <div class="toolbar" aria-label="Werkzeugleiste">
+  <div class="toolbar-elements">
+    <button data-add="chapter">＋ Szene <small class="hotkey">(Num 1)</small></button>
+    <button data-add="take">＋ Take <small class="hotkey">(Num 2)</small></button>
+    <button data-add="sound">＋ Sound/Musik <small class="hotkey">(Num 3)</small></button>
+    <button data-add="direction">＋ Regie-Hinweis <small class="hotkey">(Num 4)</small></button>
+    <button data-add="cover">＋ Deckblatt <small class="hotkey">(Num 5)</small></button>
+  </div>
+
+  <div class="toolbar-file-actions">
+    <button id="export">Skript Speichern</button>
+    <button id="import">Skript Laden</button>
+  <button id="new-document">Neu</button>
+    <button class="subtle" onclick="window.print()">PDF/Export/Druck</button>
+  </div>
+
+
+    <input id="file-input" class="file-input" type="file" accept="application/json,.json">
+    <span class="hint">Zum Bearbeiten in ein Textfeld klicken.</span>
+  </div>
+
+  <section class="roles-panel">
+    <h2>Rollen-Verwaltung</h2>
+    <table>
+      <thead>
+        <tr>
+  <th>Farbe</th>
+  <th>Name</th>
+  <th>Auftritt/Szene</th>
+  <th>Takes</th>
+  <th class="no-print">Aktion</th>
+</tr>
+
+
+      </thead>
+      <tbody id="roles"></tbody>
+    </table>
+    <p><button id="add-role">＋ Rolle hinzufügen</button></p>
+  </section>
+
+  <main id="script" class="script" aria-label="Actorist"></main>
+<div id="format-menu" class="format-menu" hidden>
+  <button type="button" data-format="red" aria-label="Rot einfärben">Rot</button>
+<button type="button" data-format="black" aria-label="Schwarz einfärben">Schwarz</button>
+
+
+  <button type="button" data-format="bold" aria-label="Fett">F</button>
+  <button type="button" data-format="underline" aria-label="Unterstreichen"><u>U</u></button>
+</div>
+
+  <p class="status" id="status" aria-live="polite">Automatisches Speichern ist aktiv.</p>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "actorist-v1";
+      const scriptEl = document.getElementById("script");
+      const rolesEl = document.getElementById("roles");
+      const statusEl = document.getElementById("status");
+   let state = loadState();
+let soloRole = null;
+
+
+const titleInput = document.getElementById("script-title");
+const authorInput = document.getElementById("script-author");
+
+titleInput.value = state.title || "";
+authorInput.value = state.author || "";
+
+titleInput.addEventListener("input", () => {
+  state.title = titleInput.value;
+  document.title = titleInput.value || "Actorist";
+  save();
+});
+
+
+authorInput.addEventListener("input", () => {
+  state.author = authorInput.value;
+  save();
+});
+
+
+   function blankState() {
+  return {
+    title: "",
+    author: "",
+    roles: [{ name: "Jennifer", pronunciation: "", color: "#e76f51" }],
+    blocks: [
+       { type: "cover" },
+ { type: "chapter", chapterTitle: "Titel der Szene", environment: "", timeWeather: "", actors: "" },
+      { type: "take", role: "Jennifer", direction: "", dialogue: "" }
+    ]
+  };
+}
+
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (saved && Array.isArray(saved.roles) && Array.isArray(saved.blocks)) return saved;
+        } catch (_) {}
+        return blankState();
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          statusEl.textContent = "Automatisch gespeichert.";
+        } catch (_) {
+          statusEl.textContent = "Speichern nicht möglich – bitte JSON exportieren.";
+        }
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, ch => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+      }
+function safeDialogueHTML(value) {
+  const parsed = new DOMParser().parseFromString(
+    String(value ?? ""),
+    "text/html"
+  );
+
+  function clean(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return escapeHTML(node.nodeValue);
+    }
+
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+
+    const tag = node.tagName.toLowerCase();
+    const children = [...node.childNodes].map(clean).join("");
+
+    if (tag === "br") return "<br>";
+
+    if (["b", "strong", "u", "i", "em"].includes(tag)) {
+      return `<${tag}>${children}</${tag}>`;
+    }
+
+    if (tag === "font" || tag === "span") {
+      const color = (
+        node.getAttribute("color") ||
+        node.style?.color ||
+        ""
+      ).toLowerCase().replace(/\s/g, "");
+
+      const isRed =
+        node.classList?.contains("dialogue-red") ||
+        ["#c62828", "rgb(198,40,40)", "red"].includes(color);
+
+      if (node.classList?.contains("inserted-cue")) {
+        return `<span class="inserted-cue">${children}</span>`;
+      }
+
+      if (isRed) {
+        return `<span class="dialogue-red">${children}</span>`;
+      }
+    }
+
+    // Nicht erlaubte Elemente entfernen, ihren Text aber erhalten.
+    return children;
+  }
+
+  return [...parsed.body.childNodes].map(clean).join("");
+}
+
+
+
+function getRoleAppearances(roleName) {
+  let chapterNumber = 0;
+  let currentChapter = "Ohne Szene";
+  const appearances = new Set();
+
+  state.blocks.forEach(block => {
+    if (block.type === "chapter") {
+      chapterNumber++;
+      currentChapter = block.title?.trim() || `Szene ${chapterNumber}`;
+    } else if (block.type === "take" && block.role === roleName) {
+      appearances.add(currentChapter);
+    }
+  });
+
+  return appearances.size ? [...appearances].join(", ") : "—";
+}
+
+function getRoleAppearances(roleName) {
+  let chapterNumber = 0;
+  let currentChapter = null;
+  const appearances = new Set();
+
+  state.blocks.forEach(block => {
+    if (block.type === "chapter") {
+      currentChapter = String(++chapterNumber);
+    } else if (block.type === "take" && block.role === roleName && currentChapter) {
+      appearances.add(currentChapter);
+    }
+  });
+
+  return appearances.size ? [...appearances].join(", ") : "—";
+}
+
+function countRoleTakes(roleName) {
+  return state.blocks.filter(
+    block => block.type === "take" && block.role === roleName
+  ).length;
+}
+
+
+function renderRoles() {
+  rolesEl.innerHTML = "";
+
+  state.roles.forEach((role, index) => {
+    const tr = document.createElement("tr");
+
+    if (soloRole && role.name !== soloRole) {
+      tr.classList.add("solo-muted");
+    }
+
+    tr.innerHTML = `
+      <td>
+        <input type="color" aria-label="Rollenfarbe"
+          value="${escapeHTML(role.color || "#888888")}"
+          data-role-field="color" data-index="${index}">
+      </td>
+
+      <td>
+        <input class="role-name" aria-label="Rollenname"
+          value="${escapeHTML(role.name)}"
+          data-role-field="name" data-index="${index}">
+      </td>
+
+      <td class="role-appearances">
+        ${escapeHTML(getRoleAppearances(role.name))}
+      </td>
+
+      <td class="role-take-count">
+        ${countRoleTakes(role.name)}
+      </td>
+
+      <td>
+        <button class="small solo-button${soloRole === role.name ? " solo-active" : ""}"
+  data-solo-role="${index}"
+  aria-pressed="${soloRole === role.name}">Solo</button>
+
+
+        <button class="small subtle" data-role-move="${index}" data-delta="-1"
+          aria-label="Rolle nach oben">↑</button>
+
+        <button class="small subtle" data-role-move="${index}" data-delta="1"
+          aria-label="Rolle nach unten">↓</button>
+
+        <button class="small danger" data-remove-role="${index}"
+          aria-label="Rolle löschen">Löschen</button>
+      </td>
+    `;
+
+    rolesEl.appendChild(tr);
+  });
+}
+
+function refreshRoleAppearances() {
+  rolesEl.querySelectorAll("tr").forEach((row, index) => {
+    const roleName = state.roles[index].name;
+
+    const appearancesCell = row.querySelector(".role-appearances");
+    if (appearancesCell) {
+      appearancesCell.textContent = getRoleAppearances(roleName);
+    }
+
+    const takeCountCell = row.querySelector(".role-take-count");
+    if (takeCountCell) {
+      takeCountCell.textContent = countRoleTakes(roleName);
+    }
+  });
+}
+
+
+      function toolButtons(index) {
+        return `<div class="block-tools">
+          <button class="small subtle" data-move="${index}" data-delta="-1" aria-label="Nach oben">↑</button>
+          <button class="small subtle" data-move="${index}" data-delta="1" aria-label="Nach unten">↓</button>
+          <button class="small" data-delete="${index}" aria-label="Element löschen">×</button>
+
+        </div>`;
+      }
+
+      function editable(value, placeholder, field, index, extra = "") {
+  return `<div
+    contenteditable="true"
+    class="placeholder ${extra}"
+    data-field="${field}"
+    data-index="${index}"
+    data-placeholder="${escapeHTML(placeholder)}"
+  >${escapeHTML(value || "")}</div>`;
+}
+
+
+      // Ermittelt die Rollen, die in jeweiliger Szene tatsächlich Takes haben.
+      // Jede Rolle wird pro Szene nur einmal aufgeführt.
+      function getChapterActors(chapterIndex) {
+        const actors = [];
+        const seen = new Set();
+
+        for (let i = chapterIndex + 1; i < state.blocks.length; i++) {
+          const current = state.blocks[i];
+          if (current.type === "chapter") break;
+
+          if (current.type === "take" && current.role && !seen.has(current.role)) {
+            seen.add(current.role);
+            actors.push(current.role);
+          }
+        }
+
+        return actors;
+      }
+
+    function renderBlock(block, index, takeNumber, chapterNumber) {
+
+        const tools = toolButtons(index);
+      if (block.type === "take") {
+  const selected = state.roles.some(r => r.name === block.role) ? block.role : "";
+  const roleOptions = state.roles.map(r =>
+    `<option value="${escapeHTML(r.name)}" ${r.name === selected ? "selected" : ""}>${escapeHTML(r.name || "Unbenannte Rolle")}</option>`
+  ).join("");
+  const role = state.roles.find(r => r.name === selected);
+
+  const soloClass =
+    soloRole && block.role !== soloRole ? " solo-muted" : "";
+
+  return `<section class="block take${soloClass}">${tools}
+    <div class="take-head">
+      <span class="take-number">${takeNumber} ;</span>
+      <select class="take-character" data-index="${index}" aria-label="Charakter auswählen">
+        <option value="">Rolle wählen</option>${roleOptions}
+      </select>
+      <button type="button" class="role-step" data-role-step="-1" data-index="${index}" aria-label="Vorherige Rolle">−</button>
+      <button type="button" class="role-step" data-role-step="1" data-index="${index}" aria-label="Nächste Rolle">+</button>
+      <span class="take-spaced-name">${escapeHTML((selected || "").toLocaleUpperCase("de-DE").split("").join(" "))}</span>
+      <span class="take-swatch" style="background:${escapeHTML(role?.color || "transparent")}" aria-label="Rollenfarbe"></span>
+    </div>
+    <div class="play-direction placeholder" contenteditable="true" data-field="direction" data-index="${index}" data-placeholder="* Spielanweisung">${escapeHTML(block.direction || "")}</div>
+    <div class="dialogue placeholder" contenteditable="true" data-field="dialogue" data-index="${index}" data-placeholder="Sprechtext">${safeDialogueHTML(block.dialogue || "")}</div>
+
+    <div class="cue-button-row"><button class="small subtle" data-cue="${index}">＋ Regie-Einschub</button></div>
+
+  </section>`;
+}
+
+
+if (block.type === "chapter") {
+          const automaticActors = getChapterActors(index);
+          const actorText = [automaticActors.join(", "), block.actors || ""]
+            .filter(Boolean)
+            .join(automaticActors.length && block.actors ? ", " : "");
+
+          return `<section class="block chapter">${tools}
+            <div class="chapter-title">
+  <span class="chapter-number">SZENE ${chapterNumber} -</span>
+  <div contenteditable="true" class="chapter-name placeholder"
+       data-field="chapterTitle" data-index="${index}"
+       data-placeholder="Titel der Szene">${escapeHTML(block.chapterTitle || "")}</div>
+</div>
+
+            <div class="chapter-lines">
+              <div class="chapter-line">
+  <strong>Umgebung</strong>
+  ${editable(
+    block.environment,
+    "Ort/Umgebung... z.B. Waldhütte, Winterwelt mit viel Schnee oder Raumschiff, Kommandozentrale",
+    "environment",
+    index
+  )}
+</div>
+              <div class="chapter-line">
+  <strong>Tagzeit / Wetter</strong>
+  ${editable(
+    block.timeWeather,
+    "Tageszeit und Wetter... z.B. Nachts, Vollmond, eisiger Wind",
+    "timeWeather",
+    index
+  )}
+</div>
+              <div class="chapter-line"><strong>Akteure</strong><div contenteditable="true" class="placeholder" data-field="actors" data-index="${index}" data-placeholder="Beteiligte Rollen">${escapeHTML(actorText)}</div></div>
+            </div></section>`;
+        }
+        if (block.type === "situation") {
+          return `<section class="block">${tools}<div class="situation placeholder" contenteditable="true" data-field="text" data-index="${index}" data-placeholder="Szenenbeschreibung">${escapeHTML(block.text || "")}</div></section>`;
+        }
+       if (block.type === "sound") {
+  return `<section class="block sound-block${soloRole ? " solo-hidden" : ""}">${tools}<div class="sound placeholder" contenteditable="true" data-field="text" data-index="${index}" data-placeholder="Geräusche und Musik">${escapeHTML(block.text || "")}</div></section>`;
+}
+
+
+if (block.type === "direction") {
+  return `<section class="block direction-block${soloRole ? " solo-hidden" : ""}">${tools}<div class="direction placeholder" contenteditable="true" data-field="text" data-index="${index}" data-placeholder="Regie-Hinweis">${escapeHTML(block.text || "")}</div></section>`;
+}
+
+if (block.type === "cover") {
+  return `<section class="block cover${soloRole ? " solo-muted" : ""}">${tools}
+    <div class="cover-content">
+      <div class="cover-title placeholder"
+           contenteditable="true"
+           data-field="title"
+           data-index="${index}"
+           data-placeholder="Überschrift">${escapeHTML(block.title || "")}</div>
+      <div class="cover-subtitle placeholder"
+           contenteditable="true"
+           data-field="subtitle"
+           data-index="${index}"
+           data-placeholder="Textfeld">${escapeHTML(block.subtitle || "")}</div>
+    </div>
+  </section>`;
+}
+
+
+
+        if (block.type === "take") {
+          const selected = state.roles.some(r => r.name === block.role) ? block.role : "";
+          const roleOptions = state.roles.map(r =>
+            `<option value="${escapeHTML(r.name)}" ${r.name === selected ? "selected" : ""}>${escapeHTML(r.name || "Unbenannte Rolle")}</option>`
+          ).join("");
+          const role = state.roles.find(r => r.name === selected);
+          return `<section class="block take">${tools}
+            <div class="take-head">
+              <span class="take-number">${takeNumber} ;</span>
+        <select class="take-character" data-index="${index}" aria-label="Charakter auswählen">
+  <option value="">Rolle wählen</option>${roleOptions}
+</select>
+<button type="button" class="role-step" data-role-step="-1" data-index="${index}" aria-label="Vorherige Rolle">−</button>
+<button type="button" class="role-step" data-role-step="1" data-index="${index}" aria-label="Nächste Rolle">+</button>
+
+
+<span class="take-spaced-name">${escapeHTML((selected || "").toLocaleUpperCase("de-DE").split("").join(" "))}</span>
+<span class="take-swatch" style="background:${escapeHTML(role?.color || "transparent")}" aria-label="Rollenfarbe"></span>
+
+            </div>
+            <div class="play-direction placeholder" contenteditable="true" data-field="direction" data-index="${index}" data-placeholder="* Spielanweisung">${escapeHTML(block.direction || "")}</div>
+            <div class="dialogue placeholder" contenteditable="true" data-field="dialogue" data-index="${index}" data-placeholder="Sprechtext">${safeDialogueHTML(block.dialogue || "")}</div>
+
+            <div class="cue-button-row"><button class="small subtle" data-cue="${index}">＋ Regie-Einschub</button></div>
+          </section>`;
+        }
+        return "";
+      }
+function render() {
+  renderRoles();
+  let takeNumber = 0;
+  let chapterNumber = 0;
+
+  scriptEl.innerHTML = state.blocks.map((block, index) => {
+    if (block.type === "chapter") chapterNumber++;
+
+    return renderBlock(
+      block,
+      index,
+      block.type === "take" ? ++takeNumber : takeNumber,
+      chapterNumber
+    );
+  }).join("");
+
+  save();
+}
+
+
+      document.querySelectorAll("[data-add]").forEach(button => {
+  button.addEventListener("click", () => {
+    const type = button.dataset.add;
+    const defaults = {
+  cover: { type, title: "Überschrift", subtitle: "Textfeld" },
+  chapter: { type, chapterTitle: "", environment: "", timeWeather: "", actors: "" },
+  situation: { type, text: "" },
+  sound: { type, text: "" },
+  direction: { type, text: "" },
+  take: { type, role: state.roles[0]?.name || "", direction: "", dialogue: "" }
+};
+
+
+    state.blocks.push(defaults[type]);
+    render();
+    scriptEl.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+
+document.addEventListener("keydown", event => {
+const shortcuts = {
+  Numpad1: "chapter",
+  Numpad2: "take",
+  Numpad3: "sound",
+  Numpad4: "direction",
+  Numpad5: "cover"
+};
+
+
+  const type = shortcuts[event.code];
+  if (!type || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+
+  event.preventDefault();
+  document.querySelector(`[data-add="${type}"]`)?.click();
+});
+
+      document.getElementById("add-role").addEventListener("click", () => {
+        state.roles.push({ name: "Neue Rolle", pronunciation: "", color: "#6c8ebf" });
+        render();
+      });
+
+    rolesEl.addEventListener("input", event => {
+  const field = event.target.dataset.roleField;
+  if (!field) return;
+
+  state.roles[Number(event.target.dataset.index)][field] = event.target.value;
+  save();
+refreshRoleAppearances();
+
+});
+
+rolesEl.addEventListener("change", event => {
+  if (event.target.dataset.roleField) {
+    render();
+  }
+});
+
+rolesEl.addEventListener("click", event => {
+  const soloButton = event.target.closest("[data-solo-role]");
+  if (soloButton) {
+    const role = state.roles[Number(soloButton.dataset.soloRole)];
+    if (!role) return;
+
+    soloRole = soloRole === role.name ? null : role.name;
+    render();
+    return;
+  }
+
+  const moveButton = event.target.closest("[data-role-move]");
+
+
+  if (moveButton) {
+    const from = Number(moveButton.dataset.roleMove);
+    const to = from + Number(moveButton.dataset.delta);
+
+    if (to >= 0 && to < state.roles.length) {
+      [state.roles[from], state.roles[to]] =
+        [state.roles[to], state.roles[from]];
+      render();
+    }
+    return;
+  }
+
+  const removeButton = event.target.closest("[data-remove-role]");
+  if (!removeButton) return;
+
+  const index = Number(removeButton.dataset.removeRole);
+if (!confirm("Bist du sicher?")) return;
+  const removed = state.roles.splice(index, 1)[0];
+
+  state.blocks.forEach(block => {
+    if (block.type === "take" && block.role === removed?.name) {
+      block.role = "";
+    }
+  });
+
+  render();
+});
+
+
+
+      scriptEl.addEventListener("input", event => {
+        const index = Number(event.target.dataset.index);
+        const field = event.target.dataset.field;
+        if (!field || !state.blocks[index]) return;
+        const block = state.blocks[index];
+        const text = field === "dialogue"
+  ? safeDialogueHTML(event.target.innerHTML)
+  : event.target.innerText;
+
+        if (block.type === "chapter" && field === "actors") {
+          // Automatisch ermittelte Rollennamen bleiben berechnet; gespeichert wird
+          // nur der zusätzlich manuell eingegebene Text.
+          const automaticText = getChapterActors(index).join(", ");
+          let manualText = text;
+          if (automaticText && (manualText === automaticText || manualText.startsWith(automaticText + ", "))) {
+            manualText = manualText === automaticText
+              ? ""
+              : manualText.slice(automaticText.length + 2);
+          }
+          block.actors = manualText;
+        } else {
+          block[field] = text;
+        }
+        save();
+      });
+
+const formatMenu = document.getElementById("format-menu");
+
+function showFormatMenu() {
+  const selection = window.getSelection();
+
+  if (!selection || selection.isCollapsed || !selection.rangeCount) {
+    formatMenu.hidden = true;
+    return;
+  }
+
+  const range = selection.getRangeAt(0);
+  const dialogue = range.commonAncestorContainer.parentElement?.closest(".dialogue");
+
+  if (!dialogue || !scriptEl.contains(dialogue)) {
+    formatMenu.hidden = true;
+    return;
+  }
+
+  const rect = range.getBoundingClientRect();
+  formatMenu.style.left = `${Math.max(8, rect.left)}px`;
+  formatMenu.style.top = `${Math.max(8, rect.top - 44)}px`;
+  formatMenu.hidden = false;
+}
+
+scriptEl.addEventListener("mouseup", showFormatMenu);
+scriptEl.addEventListener("keyup", showFormatMenu);
+
+formatMenu.addEventListener("mousedown", event => {
+  if (event.target.closest("[data-format]")) {
+    event.preventDefault();
+  }
+});
+
+formatMenu.addEventListener("click", event => {
+  const button = event.target.closest("[data-format]");
+  if (!button) return;
+
+  const format = button.dataset.format;
+
+  if (format === "bold") {
+    document.execCommand("bold");
+  } else if (format === "underline") {
+    document.execCommand("underline");
+  } else if (format === "red") {
+    const currentColor = String(document.queryCommandValue("foreColor")).toLowerCase();
+    const isRed =
+      currentColor.includes("c62828") ||
+      currentColor === "red" ||
+      currentColor === "rgb(198, 40, 40)";
+
+    document.execCommand("foreColor", false, isRed ? "#222222" : "#c62828");
+  } else if (format === "black") {
+    document.execCommand("foreColor", false, "#222222");
+  }
+
+  const selection = window.getSelection();
+  const node = selection?.anchorNode;
+  const element = node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement;
+  const dialogue = element?.closest(".dialogue");
+
+  if (dialogue) {
+    const index = Number(dialogue.dataset.index);
+    state.blocks[index].dialogue = safeDialogueHTML(dialogue.innerHTML);
+    save();
+  }
+
+  showFormatMenu();
+});
+
+document.addEventListener("selectionchange", () => {
+  if (!formatMenu.hidden) showFormatMenu();
+});
+
+document.addEventListener("mousedown", event => {
+  if (!formatMenu.contains(event.target)) {
+    formatMenu.hidden = true;
+  }
+});
+
+
+
+      scriptEl.addEventListener("change", event => {
+        if (!event.target.matches(".take-character")) return;
+        state.blocks[Number(event.target.dataset.index)].role = event.target.value;
+        render();
+      });
+
+
+
+
+      scriptEl.addEventListener("click", event => {
+        const move = event.target.closest("[data-move]");
+  const roleStepButton = event.target.closest("[data-role-step]");
+  if (roleStepButton) {
+    if (!state.roles.length) return;
+
+    const index = Number(roleStepButton.dataset.index);
+    const step = Number(roleStepButton.dataset.roleStep);
+    const block = state.blocks[index];
+    const take = roleStepButton.closest(".take");
+    const select = take.querySelector(".take-character");
+    const swatch = take.querySelector(".take-swatch");
+
+    let roleIndex = state.roles.findIndex(role => role.name === select.value);
+    if (roleIndex === -1) roleIndex = step > 0 ? -1 : 0;
+
+    roleIndex = (roleIndex + step + state.roles.length) % state.roles.length;
+    const role = state.roles[roleIndex];
+
+    select.value = role.name;
+    block.role = role.name;
+    swatch.style.background = role.color || "transparent";
+    save();
+    render();
+    return;
+  }
+
+        if (move) {
+          const from = Number(move.dataset.move), to = from + Number(move.dataset.delta);
+          if (to >= 0 && to < state.blocks.length) {
+            [state.blocks[from], state.blocks[to]] = [state.blocks[to], state.blocks[from]];
+            render();
+          }
+          return;
+        }
+        const del = event.target.closest("[data-delete]");
+        if (del) {
+          state.blocks.splice(Number(del.dataset.delete), 1);
+          render();
+          return;
+        }
+        const cue = event.target.closest("[data-cue]");
+        if (cue) {
+          const index = Number(cue.dataset.cue);
+          const dialogue = cue.closest(".take").querySelector(".dialogue");
+          const token = "(*Lacht)";
+          const start = window.getSelection()?.getRangeAt(0);
+          dialogue.focus();
+          // Regie-Einschub an der aktuellen Cursorposition einfügen, sofern der Cursor im Dialog lag.
+          if (start && dialogue.contains(start.startContainer)) {
+            start.deleteContents();
+            const span = document.createElement("span");
+            span.className = "inserted-cue";
+            span.textContent = token;
+            start.insertNode(span);
+            const range = document.createRange();
+            range.setStartAfter(span);
+            range.collapse(true);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          } else {
+            dialogue.insertAdjacentHTML("beforeend", `<span class="inserted-cue">${token}</span>`);
+          }
+          state.blocks[index].dialogue = dialogue.innerText;
+          save();
+        }
+      });
+
+     document.getElementById("export").addEventListener("click", async () => {
+  const json = JSON.stringify(state, null, 2);
+  const title = (state.title || "actorist")
+    .replace(/[<>:"/\\|?*]/g, "_")
+    .trim();
+
+  const filename = `${title || "actorist"}.json`;
+
+  if ("showSaveFilePicker" in window) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: [{
+          description: "Skriptdatei (JSON)",
+          accept: { "application/json": [".json"] }
+        }]
+      });
+
+      const writable = await handle.createWritable();
+      await writable.write(json);
+      await writable.close();
+      return;
+    } catch (error) {
+      // Wenn du den Speichern-Dialog abbrichst, bleibt alles unverändert.
+      if (error.name === "AbortError") return;
+
+      console.error("Speichern fehlgeschlagen:", error);
+      alert("Das Skript konnte nicht gespeichert werden.");
+      return;
+    }
+  }
+
+  // Fallback für Browser ohne „Speichern unter“-Unterstützung
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+
+document.getElementById("new-document").addEventListener("click", () => {
+  const confirmed = window.confirm(
+    "Bist du sicher? Ohne Speichern gehen alle deine Änderungen verloren!"
+  );
+
+  if (!confirmed) return;
+
+  state = blankState();
+  soloRole = null;
+
+  titleInput.value = state.title;
+  authorInput.value = state.author;
+  document.title = state.title || "PROJEKTNAME";
+
+  render(); // rendert den Anfangsstand und speichert ihn automatisch
+});
+
+
+
+     const fileInput = document.getElementById("file-input");
+
+document.getElementById("import").addEventListener("click", () => {
+  fileInput.click();
+});
+
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+
+  try {
+    const imported = JSON.parse(await file.text());
+
+    if (!Array.isArray(imported.roles) || !Array.isArray(imported.blocks)) {
+      throw new Error("Ungültiges Dateiformat");
+    }
+
+    state = imported;
+    titleInput.value = state.title || "";
+    authorInput.value = state.author || "";
+    document.title = state.title || "PROJEKTNAME";
+
+    render();
+    statusEl.textContent = "JSON erfolgreich importiert.";
+  } catch (_) {
+    alert("Die Datei konnte nicht importiert werden. Bitte eine gültige Drehbuch-JSON-Datei auswählen.");
+  }
+
+  fileInput.value = "";
+});
+
+
+      render();
+    })();
+  </script>
+</body>
+</html>
